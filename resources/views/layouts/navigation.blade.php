@@ -12,24 +12,30 @@
 
             <div class="flex min-h-[110px] items-center justify-between gap-4 py-5">
 
-                {{-- LOGO & IDENTITY --}}
-                <a href="#" class="flex min-w-0 items-center gap-3 sm:gap-4">
 
+                {{-- LOGO & IDENTITY --}}
+                <a href="#" class="flex min-w-0 items-center gap-3">
+
+                    {{-- LOGO --}}
                     <div
-                        class="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-white/15 p-2 ring-1 ring-white/20 sm:h-16 sm:w-16">
+                        class="flex h-12 w-12 shrink-0 items-center justify-center bg-white/10 p-1.5 ring-1 ring-white/20 sm:h-14 sm:w-14 rounded-full">
                         <img src="/images/logo.png" alt="Logo LKP UNSADA" class="h-full w-full object-contain">
                     </div>
 
+                    {{-- IDENTITY --}}
                     <div class="min-w-0">
-                        <p class="text-sm font-medium tracking-wide text-blue-100 sm:text-base">
+                        <p class="text-xs font-medium tracking-wide text-blue-100 sm:text-sm">
                             Lembaga Kursus dan Pelatihan
                         </p>
 
-                        <h1 class="mt-0.5 text-lg font-extrabold leading-tight tracking-wide sm:text-xl lg:text-2xl">
+                        <h1
+                            class="mt-0.5 text-base font-bold leading-tight tracking-tight text-white sm:text-lg lg:text-xl">
                             Universitas Darma Persada
                         </h1>
                     </div>
+
                 </a>
+
 
                 {{-- RIGHT ACTIONS --}}
                 <div class="relative z-50 flex shrink-0 items-center gap-2 sm:gap-4">
@@ -113,70 +119,67 @@
                         </div>
                     </div>
 
+
                     {{-- USER PROFILE --}}
                     <div x-data="{ open: false }" class="relative">
 
-                        <button type="button" @click="open = !open" :aria-expanded="open"
-                            class="flex items-center gap-2 rounded-xl p-1.5 transition hover:bg-white/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-white">
+                        <div class="flex items-center gap-3">
 
-                            <div class="hidden text-right sm:block">
-                                <p class="max-w-[150px] truncate text-sm font-bold">
-                                    Administrator
+                            {{-- USER NAME & ROLE --}}
+                            <div class="text-right">
+                                <p class="text-sm font-bold leading-5 text-white">
+                                    {{ auth()->user()->name }}
                                 </p>
 
-                                <p class="text-xs text-blue-100">
-                                    Admin LKP
+                                <p class="text-xs font-medium text-blue-100">
+                                    {{ auth()->user()->getRoleNames()->first() }}
                                 </p>
                             </div>
 
-                            <div
-                                class="flex h-9 w-9 items-center justify-center rounded-full bg-white/20 ring-1 ring-white/30">
-                                <svg class="h-5 w-5 text-white" fill="currentColor" viewBox="0 0 24 24">
+                            {{-- AVATAR BUTTON --}}
+                            <button type="button" @click="open = !open" :aria-expanded="open" aria-label="Menu profil"
+                                class="flex h-11 w-11 items-center justify-center rounded-full bg-white/20 ring-1 ring-white/30 focus:outline-none">
+                                <svg class="h-6 w-6 text-white" fill="currentColor" viewBox="0 0 24 24">
                                     <path
                                         d="M12 12c2.7 0 5-2.3 5-5s-2.3-5-5-5-5 2.3-5 5 2.3 5 5 5zm0 2c-3.3 0-10 1.7-10 5v3h20v-3c0-3.3-6.7-5-10-5z" />
                                 </svg>
-                            </div>
+                            </button>
 
-                            <svg class="hidden h-4 w-4 text-blue-100 sm:block" fill="none" stroke="currentColor"
-                                viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                    d="m6 9 6 6 6-6" />
-                            </svg>
-                        </button>
+                        </div>
 
-                        {{-- PROFILE DROPDOWN --}}
+
+                        {{-- DROPDOWN --}}
                         <div x-show="open" x-cloak @click.outside="open = false" @keydown.escape.window="open = false"
                             x-transition
-                            class="absolute right-0 z-[100] mt-3 w-48 overflow-hidden rounded-xl border border-gray-100 bg-white py-1 text-gray-700 shadow-xl">
-
-                            <a href="#" class="block px-4 py-3 text-sm transition hover:bg-gray-50">
-                                <span class="mr-2">👤</span>
+                            class="absolute right-0 z-[100] mt-2 w-40 overflow-hidden rounded-md border border-gray-200 bg-white py-1 text-gray-700 shadow-lg">
+                            <a href="#" class="block px-4 py-2.5 text-sm font-medium transition hover:bg-gray-50">
                                 Profile
-                            </a>
-
-                            <a href="#" class="block px-4 py-3 text-sm transition hover:bg-gray-50">
-                                <span class="mr-2">⚙️</span>
-                                Pengaturan Akun
                             </a>
 
                             <div class="border-t border-gray-100"></div>
 
-                            <a href="#" class="block px-4 py-3 text-sm text-red-600 transition hover:bg-red-50">
-                                <span class="mr-2">↪</span>
-                                Logout
-                            </a>
+                            <form method="POST" action="{{ route('logout') }}">
+                                @csrf
+
+                                <button type="submit"
+                                    class="block w-full px-4 py-2.5 text-left text-sm font-medium text-gray-700 transition hover:bg-gray-50">
+                                    Logout
+                                </button>
+                            </form>
                         </div>
+
                     </div>
+
 
                     {{-- MOBILE MENU BUTTON --}}
                     <button type="button" @click="$dispatch('toggle-mobile-menu')" aria-label="Buka menu navigasi"
-                        class="rounded-xl p-2.5 transition hover:bg-white/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-white lg:hidden">
-
-                        <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        class="rounded-sm p-2 transition hover:bg-white/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-white lg:hidden">
+                        <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="square" stroke-linejoin="miter" stroke-width="1.5"
                                 d="M4 6h16M4 12h16M4 18h16" />
                         </svg>
                     </button>
+
 
                 </div>
             </div>
